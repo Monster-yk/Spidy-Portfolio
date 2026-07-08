@@ -42,7 +42,7 @@ const projects = [
     learned: 'Learned to optimize aggregate pipelines in MongoDB for heavy read queries.',
     status: 'COMPLETED',
     statusColor: '#68D391',
-    link: 'https://github.com/Yuvraj2305/Daan',
+    link: 'https://github.com/Monster-yk/Daan',
   },
   {
     title: 'LibertyLedger ',
