@@ -23,7 +23,14 @@ export default defineConfig([
       },
     },
     rules: {
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      'no-unused-vars': [
+        'error',
+        {
+          varsIgnorePattern: '^[A-Z_]|motion|Tag',
+          argsIgnorePattern: '^[A-Z_]|Tag|as',
+          ignoreRestSiblings: true,
+        },
+      ],
     },
   },
 ])

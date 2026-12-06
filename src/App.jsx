@@ -1,56 +1,68 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
+import { useEffect } from 'react';
 import Navbar from './components/Navbar';
 import ParticleField from './components/ParticleField';
 import CustomCursor from './components/CustomCursor';
-import HeroSection from './pages/HeroSection';
-import RecruiterPage from './pages/RecruiterPage';
-import FriendPage from './pages/FriendPage';
-import InnerCirclePage from './pages/InnerCirclePage';
-import StalkerPage from './pages/StalkerPage';
-import PageTransition from './components/PageTransition';
-import { CornerWebs, BackgroundSpiderLogo, DanglingSpider } from './components/SpiderSymbols';
+import HomePage from './pages/HomePage';
+import ExperiencePage from './pages/ExperiencePage';
+import ProjectsPage from './pages/ProjectsPage';
+import SkillsPage from './pages/SkillsPage';
+import ResumePage from './pages/ResumePage';
+import ContactPage from './pages/ContactPage';
+import MoviesPage from './pages/entertainment/MoviesPage';
+import SeriesPage from './pages/entertainment/SeriesPage';
+import BooksPage from './pages/entertainment/BooksPage';
+import { CornerWebs, BackgroundSpiderLogo } from './components/SpiderSymbols';
 
-function AnimatedRoutes() {
-  const location = useLocation();
+function ScrollToTop() {
+  const { pathname } = useLocation();
 
-  return (
-    <AnimatePresence mode="wait">
-      <PageTransition key={location.pathname}>
-        <Routes location={location}>
-          <Route path="/" element={<HeroSection />} />
-          <Route path="/recruiter" element={<RecruiterPage />} />
-          <Route path="/friend" element={<FriendPage />} />
-          <Route path="/inner-circle" element={<InnerCirclePage />} />
-          <Route path="/stalker" element={<StalkerPage />} />
-        </Routes>
-      </PageTransition>
-    </AnimatePresence>
-  );
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
 }
 
 export default function App() {
   return (
     <BrowserRouter>
-      {/* Custom cursor */}
+      {/* Auto scroll to top on page change */}
+      <ScrollToTop />
+
+      {/* Smooth high-visibility Spider-Verse Custom Cursor */}
       <CustomCursor />
 
-      {/* Background layers */}
+      {/* Ambient background mesh & particles */}
       <div className="bg-mesh" />
-      <div className="halftone-overlay" />
-      <div className="scan-line" />
       <ParticleField />
       
-      {/* Spider-Verse Thematics */}
+      {/* Background aesthetics */}
       <BackgroundSpiderLogo />
       <CornerWebs />
-      <DanglingSpider />
 
-      {/* Navigation */}
+      {/* Task Bar / Header Navigation */}
       <Navbar />
 
-      {/* Animated page content */}
-      <AnimatedRoutes />
+      {/* Distinct Dedicated Pages */}
+      <main className="relative z-10">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/experience" element={<ExperiencePage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/skills" element={<SkillsPage />} />
+          <Route path="/resume" element={<ResumePage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          
+          {/* Entertainment Pages */}
+          <Route path="/entertainment/movies" element={<MoviesPage />} />
+          <Route path="/entertainment/series" element={<SeriesPage />} />
+          <Route path="/entertainment/books" element={<BooksPage />} />
+
+          {/* Catch-all fallback */}
+          <Route path="*" element={<HomePage />} />
+        </Routes>
+      </main>
     </BrowserRouter>
   );
 }
